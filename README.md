@@ -1,60 +1,47 @@
-# 🎯 ApexScreen AI
+# 🧑‍💼 ApexScreen AI
 
 **An AI-powered interview platform:** upload a resume, configure an interview, and conduct structured AI-driven interviews with resume-aware question generation, persistent interview sessions, and performance insights.
 
-![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-0.115.9-009688?logo=fastapi&logoColor=white)
+![Python](https://img.shields.io/badge/Python-FastAPI-009688?logo=fastapi&logoColor=white)
 ![React](https://img.shields.io/badge/React-Vite-61DAFB?logo=react&logoColor=black)
-![Google Gemini](https://img.shields.io/badge/Gemini-3.6%20Flash-8E75B2?logo=googlegemini&logoColor=white)
-![ChromaDB](https://img.shields.io/badge/ChromaDB-1.0.7-FF6B35)
-![SQLite](https://img.shields.io/badge/SQLite-SQLAlchemy-003B57?logo=sqlite&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-Supported-2496ED?logo=docker&logoColor=white)
-![Tests](https://img.shields.io/badge/Tests-36%20Passed-success)
+![Gemini](https://img.shields.io/badge/Gemini-LLM-8E75B2?logo=googlegemini&logoColor=white)
+![ChromaDB](https://img.shields.io/badge/ChromaDB-Vector%20Search-FF6F00)
+![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
 
-**Jump to:** [Features](#-features) · [Architecture](#-architecture) · [Tech Stack](#-tech-stack) · [API](#-api) · [Setup](#-setup) · [Docker](#-docker) · [Testing](#-testing) · [Limitations](#-limitations)
+**Jump to:** [Features](#-features) · [How it works](#-how-it-works) · [Architecture](#-architecture) · [Tech stack](#-tech-stack) · [API](#-api) · [Setup](#-setup) · [Limitations](#-limitations)
 
 ---
 
 ## ✨ Features
 
-- **Resume-aware interviewing:** Upload a candidate resume and use extracted information as interview context.
-- **AI-generated questions:** Generate interview questions using Google Gemini.
-- **Structured interview sessions:** Create and manage interview sessions with persistent state.
-- **Resume parsing:** Process uploaded PDF resumes and extract relevant candidate information.
-- **Semantic retrieval:** Use Sentence Transformers embeddings with ChromaDB for vector-based retrieval.
-- **Gemini integration:** Support for Google's Gemini LLM through the `google-genai` SDK.
-- **Mock/Demo provider:** Run and test the application without a live Gemini API key.
-- **Persistent application data:** Store interview and application state using SQLAlchemy and SQLite.
-- **REST API:** FastAPI-based backend with OpenAPI/Swagger documentation.
-- **Modern frontend:** React + Vite interface for interacting with the interview platform.
-- **Docker support:** Containerized backend setup using Docker and Docker Compose.
-- **Health monitoring:** Dedicated health endpoints expose application, database, vector database, and LLM availability.
+- 📄 **Resume-aware interviewing** — upload a candidate resume and use extracted information as interview context.
+- 🤖 **AI-generated questions** via Google Gemini.
+- 🗂️ **Structured interview sessions** with persistent state.
+- 🔍 **Resume parsing** from uploaded PDFs.
+- 🧠 **Semantic retrieval** — Sentence Transformers embeddings with ChromaDB for vector-based retrieval.
+- 🎭 **Mock/Demo provider** — run and test the application without a live Gemini API key.
+- 💾 **Persistent application data** via SQLAlchemy and SQLite.
+- 📖 **REST API** with OpenAPI/Swagger documentation.
+- 📦 **Docker support** (Docker and Docker Compose).
+- 💓 **Health endpoints** exposing application, database, vector database, and LLM availability.
 
 ---
 
-## 🧠 How It Works
+## 🔄 How it works
 
-```text
-Resume Upload
-      ↓
-PDF Resume Parsing
-      ↓
-Candidate Information
-      ↓
-Interview Configuration
-      ↓
-Knowledge / Context Retrieval
-      ↓
-Gemini AI
-      ↓
-Interview Questions
-      ↓
-Candidate Responses
-      ↓
-Interview Session & Analytics
+```mermaid
+flowchart TD
+    A[Resume Upload] --> B[PDF Resume Parsing]
+    B --> C[Candidate Information]
+    C --> D[Interview Configuration]
+    D --> E["Knowledge / Context Retrieval"]
+    E --> F[Gemini AI]
+    F --> G[Interview Questions]
+    G --> H[Candidate Responses]
+    H --> I[Interview Session & Analytics]
 ```
 
-The application can also operate in **Mock/Demo Provider** mode when a Gemini API key is not configured, allowing the application workflow to be tested without a live LLM connection.
+> The application can also run in **Mock/Demo Provider mode** when a Gemini API key is not configured, so the workflow can be tested without a live LLM connection.
 
 ---
 
@@ -63,37 +50,32 @@ The application can also operate in **Mock/Demo Provider** mode when a Gemini AP
 ```mermaid
 flowchart LR
     U[React + Vite Frontend] -->|REST API| API[FastAPI Backend]
-
     API --> RP[Resume Parser]
     API --> IE[Interview Engine]
     API --> DB[(SQLite / SQLAlchemy)]
-
-    IE --> LLM[Google Gemini 3.6 Flash]
+    IE --> LLM[Google Gemini]
     IE --> RET[Retrieval Layer]
-
     RET --> EMB[Sentence Transformers]
     EMB --> VDB[(ChromaDB)]
-
     API --> H[Health Monitoring]
 ```
 
-### Architecture Overview
-
-- **React + Vite** provides the user-facing interface.
-- **FastAPI** exposes the backend REST API.
-- **Resume Parser** processes uploaded PDF resumes.
-- **Interview Engine** manages interview sessions and AI-driven question generation.
-- **Google Gemini** provides the LLM layer when configured.
-- **Sentence Transformers** generate semantic embeddings.
-- **ChromaDB** provides vector storage and retrieval.
-- **SQLAlchemy + SQLite** handle persistent application data.
-- **Docker** provides containerized deployment support.
+| Component | Role |
+|---|---|
+| React + Vite | User-facing interface |
+| FastAPI | Backend REST API |
+| Resume Parser | Processes uploaded PDF resumes |
+| Interview Engine | Manages interview sessions and AI-driven question generation |
+| Google Gemini | LLM layer when configured |
+| Sentence Transformers + ChromaDB | Semantic embeddings + vector storage/retrieval |
+| SQLAlchemy + SQLite | Persistent application data |
+| Docker | Containerized deployment support |
 
 ---
 
-## 🛠️ Tech Stack
+## 🛠️ Tech stack
 
-<details>
+<details open>
 <summary><b>Backend</b></summary>
 
 | Area | Technology |
@@ -110,17 +92,16 @@ flowchart LR
 
 </details>
 
-<details>
+<details open>
 <summary><b>AI / ML</b></summary>
 
 | Area | Technology |
 |---|---|
-| LLM | Google Gemini 3.6 Flash |
+| LLM | Google Gemini |
 | Gemini SDK | `google-genai` |
-| Embeddings | Sentence Transformers |
-| Embedding Model | `all-MiniLM-L6-v2` |
+| Embeddings | Sentence Transformers (`all-MiniLM-L6-v2`) |
 | Vector Database | ChromaDB |
-| Retrieval | Semantic / Vector Retrieval |
+| Retrieval | Semantic / vector retrieval |
 
 </details>
 
@@ -131,8 +112,7 @@ flowchart LR
 |---|---|
 | Frontend | React |
 | Build Tool | Vite |
-| Containerization | Docker |
-| Orchestration | Docker Compose |
+| Containerization | Docker / Docker Compose |
 | API Documentation | OpenAPI / Swagger UI |
 
 </details>
@@ -141,33 +121,32 @@ flowchart LR
 
 ## 📡 API
 
-The backend exposes a REST API with interactive documentation through Swagger UI.
+Full reference is available through Swagger UI at `/docs` after starting the backend.
 
-### Health
+<details>
+<summary><b>💓 Health</b></summary>
 
 | Method | Endpoint | Description |
 |---|---|---|
 | `GET` | `/health` | Application health status |
 | `GET` | `/api/health` | API-prefixed health status |
 
-The health response reports information such as:
+Reports: application status, LLM availability, active LLM mode, database connectivity, vector database connectivity, embedding model, knowledge-base indexing status.
 
-- Application status
-- LLM availability
-- Active LLM mode
-- Database connectivity
-- Vector database connectivity
-- Embedding model
-- Knowledge-base indexing status
+</details>
 
-### Documents / Resume
+<details>
+<summary><b>📄 Documents / Resume</b></summary>
 
 | Method | Endpoint | Description |
 |---|---|---|
 | `POST` | `/api/v1/documents` | Upload and process a document |
 | `GET` | `/api/v1/documents/{document_id}` | Retrieve document status/details |
 
-### Interview
+</details>
+
+<details>
+<summary><b>🗂️ Interview</b></summary>
 
 | Method | Endpoint | Description |
 |---|---|---|
@@ -175,344 +154,114 @@ The health response reports information such as:
 | `GET` | `/api/v1/interviews/{interview_id}` | Retrieve interview information |
 | `GET` | `/api/v1/interviews/{interview_id}/current-question` | Retrieve the current interview question |
 
-> The complete API reference is available through Swagger UI at `/docs`.
-
-### Interactive API Documentation
-
-After starting the backend:
-
-```text
-http://localhost:8000/docs
-```
-
-OpenAPI schema:
-
-```text
-http://localhost:8000/openapi.json
-```
+</details>
 
 ---
 
 ## 🚀 Setup
 
-### Requirements
+Requirements: Python 3.11–3.13, Node.js 18+, Git. Optional: Google Gemini API key, Docker Desktop.
 
-- Python **3.11–3.13**
-- Node.js **18+**
-- Git
-- Optional: Google Gemini API key
-- Optional: Docker Desktop
-
-> Python 3.14+ may require building `chroma-hnswlib` locally on Windows if a compatible prebuilt wheel is unavailable.
-
-### Clone the Repository
+> ℹ️ Python 3.14+ may require building `chroma-hnswlib` locally on Windows if a compatible prebuilt wheel is unavailable.
 
 ```bash
 git clone https://github.com/Sajal-10903/apexscreen-ai.git
 cd apexscreen-ai
-```
 
-### Backend Setup
-
-Create a virtual environment:
-
-```bash
 python -m venv .venv
-```
+# Windows PowerShell: .\.venv\Scripts\Activate.ps1
+# macOS / Linux:      source .venv/bin/activate
 
-#### Windows PowerShell
-
-```powershell
-.\.venv\Scripts\Activate.ps1
-```
-
-#### macOS / Linux
-
-```bash
-source .venv/bin/activate
-```
-
-Install dependencies:
-
-```bash
 pip install -r requirements.txt
+cp .env.example .env     # Windows: Copy-Item .env.example .env
 ```
 
-### Environment Configuration
-
-Create a local `.env` file:
-
-```powershell
-Copy-Item .env.example .env
-```
-
-Or on macOS/Linux:
-
-```bash
-cp .env.example .env
-```
-
-Configure your Gemini API key if live Gemini functionality is required:
-
-```env
-GEMINI_API_KEY=your_api_key_here
-```
-
-The supported Gemini model is:
-
-```env
-GEMINI_MODEL=gemini-3.6-flash
-```
-
-> Never commit `.env` or API keys to the repository.
-
-### Start the Backend
+Set `GEMINI_API_KEY` in `.env` if live Gemini functionality is required (model via `GEMINI_MODEL`, get a key from [Google AI Studio](https://aistudio.google.com/)). Never commit `.env` or API keys.
 
 ```bash
 uvicorn backend.app.main:app --reload
+# backend: http://localhost:8000, Swagger UI: http://localhost:8000/docs
 ```
 
-Backend:
-
-```text
-http://localhost:8000
-```
-
-Swagger UI:
-
-```text
-http://localhost:8000/docs
-```
-
----
-
-## 🖥️ Frontend
-
-Open a second terminal:
+<details>
+<summary><b>Frontend</b> (second terminal)</summary>
 
 ```bash
 cd frontend
 npm install
 npm run dev
+# typically http://localhost:5173
 ```
 
-Vite will provide the frontend URL, typically:
+</details>
 
-```text
-http://localhost:5173
-```
-
-The frontend communicates with the FastAPI backend through the configured API endpoint.
-
----
-
-## 🐳 Docker
-
-Docker and Docker Compose configuration is included.
-
-Build and start:
+<details>
+<summary><b>🐳 Docker</b></summary>
 
 ```bash
-docker compose up --build
-```
-
-Run in detached mode:
-
-```bash
-docker compose up -d --build
-```
-
-Stop the application:
-
-```bash
+docker compose up --build        # or: docker compose up -d --build
 docker compose down
 ```
 
-The Docker setup supports:
+Docker setup reads `GEMINI_API_KEY` and `GEMINI_MODEL` from the environment.
 
-```env
-GEMINI_API_KEY
-GEMINI_MODEL
-```
-
-Default model:
-
-```text
-gemini-3.6-flash
-```
+</details>
 
 ---
 
-## 🧪 Testing
-
-The project includes an automated backend test suite.
-
-Run:
+## ✅ Testing
 
 ```bash
 pytest backend/tests/ -q
 ```
 
-### Verified Test Result
-
-```text
-36 passed
-6 warnings
-```
-
-The backend test suite was successfully executed after resolving the Pydantic dependency compatibility issue.
-
-The dependency was updated from:
-
-```text
-pydantic==2.12.4
-```
-
-to:
-
-```text
-pydantic==2.12.5
-```
+Backend test suite: **36 passed**, 6 warnings, after pinning `pydantic` to `2.12.5` (it did not pass on `2.12.4`).
 
 ---
 
-## ❤️ Health Check
-
-ApexScreen AI exposes two health endpoints:
-
-```text
-GET /health
-GET /api/health
-```
-
-Both endpoints were verified successfully.
-
-Example response:
-
-```json
-{
-  "status": "healthy",
-  "llm_available": false,
-  "llm_mode": "Mock/Demo Provider",
-  "database": "connected",
-  "vector_db": "connected",
-  "embedding_model": "all-MiniLM-L6-v2",
-  "knowledge_base_indexed": false
-}
-```
-
-When a valid Gemini API key is configured, the application can use the Gemini provider instead of the Mock/Demo provider.
-
----
-
-## 📁 Project Structure
+## 📁 Project structure
 
 ```text
 apexscreen-ai/
-│
 ├── backend/
 │   ├── app/
 │   └── tests/
-│
 ├── frontend/
-│
 ├── data/
 │   └── sample_resume.pdf
-│
 ├── knowledge_base/
-│
 ├── scripts/
-│
 ├── uploads/
-│
 ├── chroma_db/
-│
 ├── .env.example
 ├── .gitignore
 ├── Dockerfile
 ├── docker-compose.yml
 ├── docker-entrypoint.sh
 ├── PROJECT_HANDOVER.md
-├── README.md
 └── requirements.txt
 ```
 
-Runtime-generated data such as local databases, uploaded files, ChromaDB data, caches, virtual environments, and secrets are excluded from version control.
-
----
-
-## 🔐 Configuration & Security
-
-Secrets are kept outside the repository.
-
-Example:
-
-```env
-GEMINI_API_KEY=your_api_key_here
-```
-
-The following should never be committed:
-
-```text
-.env
-API keys
-Credentials
-Uploaded user documents
-Local databases
-Virtual environments
-Runtime caches
-```
-
-The repository provides `.env.example` as a configuration template.
+Runtime-generated data (local databases, uploaded files, ChromaDB data, caches, virtual environments, secrets) is excluded from version control.
 
 ---
 
 ## ⚠️ Limitations
 
 - AI-generated interview questions depend on the configured LLM provider and available context.
-- Live Gemini functionality requires a valid Gemini API key.
-- The application can run in Mock/Demo Provider mode without a Gemini API key.
+- Live Gemini functionality requires a valid API key; the app can run in Mock/Demo Provider mode without one.
 - Resume parsing quality depends on the structure and readability of the uploaded PDF.
 - Semantic retrieval quality depends on the embedding model and indexed knowledge base.
-- Local development uses SQLite.
-- ChromaDB data is treated as runtime/local data.
-- Uploaded resumes are treated as runtime/local files.
-- The current automated tests primarily validate backend functionality and do not represent complete browser-based end-to-end testing.
-- Production deployment would require appropriate security, persistent storage, monitoring, and infrastructure configuration.
+- Local development uses SQLite; ChromaDB data and uploaded resumes are treated as runtime/local data.
+- Automated tests cover backend functionality, not full browser-based end-to-end testing.
+- Production deployment would need appropriate security, persistent storage, monitoring, and infrastructure configuration beyond what's here.
 
 ---
 
-## 📌 Project Status
+## 📌 Status
 
-**Active Development / Portfolio Project**
-
-Current verified status:
-
-- Backend dependencies installed successfully
-- `36/36` backend tests passing
-- FastAPI application starts successfully
-- Graphical React frontend runs successfully
-- Swagger UI accessible
-- `/health` endpoint verified
-- `/api/health` endpoint verified
-- Gemini `3.6 Flash` configured
-- ChromaDB integration available
-- Docker configuration included
+Active development / portfolio project. Backend dependencies install cleanly, 36/36 backend tests pass, the FastAPI app and React frontend both run, Swagger UI and both health endpoints are verified, and the Docker configuration is in place.
 
 ---
 
-## 👨‍💻 Author
-
-**Sajal Raj**
-
-- GitHub: [Sajal-10903](https://github.com/Sajal-10903)
-- Portfolio: [sajalraj-portfolio.vercel.app](https://sajalraj-portfolio.vercel.app)
-- LinkedIn: [Sajal Raj](https://www.linkedin.com/in/sajal-raj-456b31252/)
-
----
-
-## ⭐ Support
-
-If you find this project useful or interesting, consider giving the repository a star.
-
-**Repository:** [github.com/Sajal-10903/apexscreen-ai](https://github.com/Sajal-10903/apexscreen-ai)
+**Author:** [Sajal Raj](https://github.com/Sajal-10903) · [Portfolio](https://sajalraj-portfolio.vercel.app) · [LinkedIn](https://www.linkedin.com/in/sajal-raj-456b31252/)
